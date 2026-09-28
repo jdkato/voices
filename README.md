@@ -24,7 +24,7 @@
 
 ## :package: Install
 
-> Voices requires Vale v3.20.0 or later, and builds on [Std](https://github.com/vale-cli/Std),
+> Voices requires Vale v3.23.0 or later, and builds on [Std](https://github.com/vale-cli/Std),
 > the standard library its length rules extend. Sync pulls Std in
 > automatically; it stays present without being enabled.
 
