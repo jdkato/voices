@@ -29,7 +29,7 @@
 > automatically; it stays present without being enabled.
 
 ```ini
-Packages = https://github.com/jdkato/voices/releases/latest/download/Voices.zip
+Packages = Voices
 
 [*.md]
 BasedOnStyles = Voices, Direct
@@ -38,6 +38,10 @@ BasedOnStyles = Voices, Direct
 ```console
 $ vale sync
 ```
+
+`Voices` is in the [package library](https://vale.sh/explorer), so the name
+is enough. To pin a version, give its release URL instead:
+`https://github.com/jdkato/voices/releases/download/<version>/Voices.zip`.
 
 `Voices` is the shared core and is always on. Add one voice beside it.
 
