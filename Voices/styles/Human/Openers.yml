@@ -5,17 +5,17 @@ message: "Opener: '%s'. Start with the answer."
 level: error
 nonword: true
 tokens:
-  - '(?im)^\s*Great question'
+  - '(?im)^\s*Great question\b'
   - '(?im)^\s*Certainly!'
   - '(?im)^\s*Absolutely!'
   - '(?im)^\s*Sure!'
   - '(?im)^\s*Of course!'
-  - '(?im)^\s*I''d be happy to'
-  - '(?im)^\s*I''d be glad to'
-  - '(?im)^\s*As an AI'
-  - '(?im)^\s*As a language model'
-  - '(?im)^\s*Thank you for your question'
-  - '(?im)^\s*Thank you for the question'
+  - '(?im)^\s*I''d be happy to\b'
+  - '(?im)^\s*I''d be glad to\b'
+  - '(?im)^\s*As an AI\b'
+  - '(?im)^\s*As a language model\b'
+  - '(?im)^\s*Thank you for your question\b'
+  - '(?im)^\s*Thank you for the question\b'
 
 tests:
   - name: fires
