@@ -114,18 +114,17 @@ is a legitimate shape.
 The voices here describe how someone else wants writing to sound. To hold
 drafts to how you already write, measure your writing instead:
 
-- **In the browser:** the [Voice Builder](https://vale.sh/tools/voice-builder)
-  reads three or more pieces you wrote and downloads a style. Your writing
+- The [Voice Builder](https://vale.sh/tools/voice-builder) runs in the
+  browser. It reads three or more pieces you wrote and downloads a style. Your writing
   stays in your browser.
-- **With an agent:** the `voice` skill in the
+- The `voice` skill in the
   [agent tools](https://github.com/vale-cli/agent-tools) plugin builds the
-  same style from a folder of your writing. Ask Claude to "match my voice."
+  same style with an agent, from a folder of your writing. Ask Claude to "match my voice."
 
 Both measure reading ease, sentence length, paragraph length, and how often
 you use long words. Each measure becomes a rule that reports a draft outside
-the range your pieces fall in. Give either one some writing that isn't yours on the
-same subject, such as a draft from an AI assistant, and it also finds your
-habits. A habit your writing never has becomes a ban. If your writing always
+the range your pieces fall in. Give either one some writing on the same
+subject that isn't yours, such as an AI draft. It then finds your habits too. A habit your writing never has becomes a ban. If your writing always
 uses one of a pair, such as contractions or full forms, the other one is banned.
 
 Copy the style into your `StylesPath` and list it beside a voice from here:

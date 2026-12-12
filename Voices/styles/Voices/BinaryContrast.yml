@@ -3,15 +3,15 @@
 #
 # The first clause is anything up to the comma except a line break, so a
 # hyphenated or possessive phrase still matches and a match never runs from
-# one line into the next.
+# one line into the next. A dash, spaced or not, splits the halves too.
 extends: existence
 message: "Binary contrast: '%s'. State the second half directly."
 level: error
 ignorecase: true
 nonword: true
 tokens:
-  - '\b(?:is|are|it.s|that.s) not (?:just )?[^\n,.;]{1,30}?[,.;] (?:it.s|but|they.re)\b'
-  - '\b(?:isn.t|aren.t) (?:just )?[^\n,.;]{1,30}?[,.;] (?:it.s|but|they.re)\b'
+  - '\b(?:is|are|it.s|that.s) not (?:just )?[^\n,.;—]{1,30}?(?:[,.;]| ?—) ?(?:it.s|it is|but|they.re|they are)\b'
+  - '\b(?:isn.t|aren.t) (?:just )?[^\n,.;—]{1,30}?(?:[,.;]| ?—) ?(?:it.s|it is|but|they.re|they are)\b'
   - '\bthe question is(?:n.t| not) [^\n,.;]{1,30}?[,.] it.s\b'
 
 tests:
@@ -25,6 +25,18 @@ tests:
       This is not just a user-facing bug, it's a design flaw.
     want: |
       1:6:Voices.BinaryContrast:Binary contrast: 'is not just a user-facing bug, it's'. State the second half directly.
+  - name: fires when the second half is spelled out
+    input: |
+      It is not a claim about what is right. It is a way of removing decisions.
+    want: |
+      1:4:Voices.BinaryContrast:Binary contrast: 'is not a claim about what is right. It is'. State the second half directly.
+  - name: fires across a dash
+    input: |
+      It's not a claim about what is right — it's a way of removing decisions.
+      It's not a bug—it's a design flaw.
+    want: |
+      1:1:Voices.BinaryContrast:Binary contrast: 'It's not a claim about what is right — it's'. State the second half directly.
+      2:1:Voices.BinaryContrast:Binary contrast: 'It's not a bug—it's'. State the second half directly.
   - name: clean
     input: |
       This is a design flaw.
