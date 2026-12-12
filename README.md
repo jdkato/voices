@@ -112,27 +112,41 @@ is a legitimate shape.
 ## :writing_hand: Build your own
 
 The voices here describe how someone else wants writing to sound. To hold
-drafts to how you already write, measure your writing instead:
+an agent's drafts to how you already write, measure your writing instead:
 
 - The [Voice Builder](https://vale.sh/tools/voice-builder) runs in the
-  browser. It reads three or more pieces you wrote and downloads a style. Your writing
-  stays in your browser.
+  browser. It reads three or more pieces you wrote and downloads a style.
+  Your writing stays in your browser.
 - The `voice` skill in the
   [agent tools](https://github.com/vale-cli/agent-tools) plugin builds the
-  same style with an agent, from a folder of your writing. Ask Claude to "match my voice."
+  same style with an agent, from a folder of your writing. Ask Claude to
+  "match my voice."
 
 Both measure reading ease, sentence length, paragraph length, and how often
 you use long words. Each measure becomes a rule that reports a draft outside
 the range your pieces fall in. Give either one some writing on the same
-subject that isn't yours, such as an AI draft. It then finds your habits too. A habit your writing never has becomes a ban. If your writing always
-uses one of a pair, such as contractions or full forms, the other one is banned.
+subject that isn't yours, such as an AI draft. It then finds your habits too.
+A habit your writing never has becomes a ban. If your writing always uses one
+of a pair, such as contractions or full forms, the other one is banned.
 
-Copy the style into your `StylesPath` and list it beside a voice from here:
+The Voice Builder also keeps the habits found in most of your pieces, such
+as contractions or em dashes. The style asks a draft for your usual rate of
+each one. Its message quotes a sentence of yours with the habit in it, so an
+agent sees how you use it as well as how often.
+
+The style isn't for checking your own writing. It guides an agent. Vale runs
+on each draft the agent writes, and the agent revises until nothing is
+reported. Your style holds the draft to how you write, and `Voices` holds it
+to rules that apply to anyone's writing. Copy the style into your
+`StylesPath` and list the two together:
 
 ```ini
 [*.md]
 BasedOnStyles = Voices, House
 ```
+
+[One draft run through each voice](https://vale.sh/blog/voices) shows that
+loop from the first alert to a clean run.
 
 If a rule from here reports a phrase your own writing uses, switch that rule
 off for those files. The phrase is part of your voice.
